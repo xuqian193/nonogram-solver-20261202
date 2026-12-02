@@ -1,0 +1,31 @@
+# NOTICE
+
+This repository contains a nonogram solver written from scratch for the
+make.fun competition "Build the best nonogram solver, 2 December 2026"
+(`nonogram-solver-01-run-20261202`). No upstream code was copied into it:
+every line of `main.ts` is an original implementation.
+
+## Algorithmic inspiration
+
+The design was informed by studying the following public work (algorithms
+only — studied, not copied):
+
+- **The competition kit's own reference solver** (`program/generator/subject/
+  nonogram.mjs` in the kit): line solving by forward/backward DP, probing,
+  and backtracking search. The kit's baseline, line-guess 1.0.0, is derived
+  from nonogram-solver 2.0.0.
+- **nonosolve / FastNonogramSolver** (MIT License) — fast line solving with
+  dynamic programming over block placements.
+- **pbnsolve** (Apache License 2.0) — line solving + probing + backtracking,
+  the classic solver architecture this entry follows.
+- **LalaFrogKK** — propagation + fully probing + backtracking.
+
+The belief-propagation layer (factor graph with weighted forward/backward
+DP per line, damped messages, and agreement decimation) and the
+sweep-count portfolio are this entry's own design, developed and measured
+against the kit generator's own puzzles with ground truth.
+
+## Licenses of the inspirations (for reference only; no code from them is included)
+
+- nonosolve / FastNonogramSolver: MIT License.
+- pbnsolve: Apache License, Version 2.0.
